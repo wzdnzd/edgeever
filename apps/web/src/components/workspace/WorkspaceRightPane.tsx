@@ -345,6 +345,7 @@ export const WorkspaceRightPane = ({
                 repository={repository}
                 onOpenExecutionCenter={nav.handleOpenExecutionCenter}
                 noteProse={noteProse}
+                onOpenMemo={nav.handleOpenPluginNote}
               />
             ) : rightView === "tags" ? (
               <TagsPane
