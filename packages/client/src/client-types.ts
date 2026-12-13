@@ -117,6 +117,7 @@ export type ListMemoRevisionsResponse = {
 export type ListResourcesResponse = {
   resources: ResourceListItem[];
   summary: ResourceStorageSummary;
+  nextCursor: string | null;
 };
 
 export type ListTagsResponse = {
