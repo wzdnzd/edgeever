@@ -255,6 +255,7 @@ export type AssetShare = {
   expired: boolean;
   viewCount: number;
   lastViewedAt: string | null;
+  trackViews: boolean;
   createdAt: string;
   updatedAt: string;
 };
@@ -576,6 +577,8 @@ export type InternalMemoShare = {
   expiresAt: string | null;
   viewCount: number;
   lastViewedAt: string | null;
+  trackViews: boolean;
+  showLocation: boolean;
   createdAt: string;
   updatedAt: string;
 };
@@ -590,6 +593,8 @@ export type InternalNotebookShare = {
   expiresAt: string | null;
   viewCount: number;
   lastViewedAt: string | null;
+  trackViews: boolean;
+  showLocation: boolean;
   createdAt: string;
   updatedAt: string;
 };
@@ -605,6 +610,8 @@ export type InternalAssetShare = {
   expiresAt: string | null;
   viewCount: number;
   lastViewedAt: string | null;
+  trackViews: boolean;
+  showLocation: boolean;
   createdAt: string;
   updatedAt: string;
 };
@@ -629,6 +636,8 @@ export type SharedWithMeNotebook = {
   sharedAt: string;
   permission: InternalSharePermission;
   expiresAt: string | null;
+  trackViews: boolean;
+  showLocation: boolean;
   expired: boolean;
   canDownload: boolean;
   canTransfer: boolean;
@@ -642,6 +651,8 @@ export type SharedWithMeMemoSummary = MemoSummary & {
   sharedAt: string;
   permission: InternalSharePermission;
   expiresAt: string | null;
+  trackViews: boolean;
+  showLocation: boolean;
   expired: boolean;
   canPreview: boolean;
   canDownload: boolean;
@@ -656,6 +667,8 @@ export type SharedWithMeMemoDetail = MemoDetail & {
   sharedAt: string;
   permission: InternalSharePermission;
   expiresAt: string | null;
+  trackViews: boolean;
+  showLocation: boolean;
   expired: boolean;
   canPreview: boolean;
   canDownload: boolean;
@@ -674,6 +687,8 @@ export type SharedWithMeAsset = {
   sharedAt: string;
   permission: InternalSharePermission;
   expiresAt: string | null;
+  trackViews: boolean;
+  showLocation: boolean;
   expired: boolean;
   canPreview: boolean;
   canDownload: boolean;

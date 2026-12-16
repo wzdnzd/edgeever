@@ -26,6 +26,8 @@ export type MemoShare = {
   /** Times the note content was served to a visitor, and when that last happened. */
   viewCount?: number;
   lastViewedAt?: string | null;
+  /** Access counting is opt-in. */
+  trackViews?: boolean;
 };
 
 export { isValidMemoShareSlug, MEMO_SHARE_SLUG_MAX_LENGTH, MEMO_SHARE_SLUG_PATTERN, RESERVED_MEMO_SHARE_SLUGS } from "./share-slug";
@@ -54,6 +56,7 @@ export type NotebookShare = {
   expired: boolean;
   viewCount: number;
   lastViewedAt: string | null;
+  trackViews?: boolean;
 };
 
 export type PublicNotebookShare = {
@@ -65,6 +68,7 @@ export type PublicNotebookShare = {
   memos: Array<{ id: string; notebookId: string; title: string | null }>;
   /** Optional abuse-report endpoint configured by the hosting operator (e.g. EdgeEver Cloud). */
   reportAbuseUrl?: string | null;
+  trackViews?: boolean;
 };
 
 export type ShareBodyAccess = {
@@ -102,6 +106,8 @@ export type PublicMemoShare = {
   showBranding?: boolean;
   /** Optional abuse-report endpoint configured by the hosting operator (e.g. EdgeEver Cloud). */
   reportAbuseUrl?: string | null;
+  /** Older servers omit this; omission means access counting is disabled. */
+  trackViews?: boolean;
 };
 
 /** Builds a safe HTTPS/HTTP abuse-report link pre-filled with the current public page URL. */
