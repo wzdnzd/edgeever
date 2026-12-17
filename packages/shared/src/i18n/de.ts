@@ -3726,6 +3726,7 @@ export const de = {
     "settings": "Website-Einstellungen",
     "slug": "URL-Alias",
     "homepage": "Startseite",
+    "homepageNote": "Startseiten-Notiz",
     "directory": "Verzeichnis",
     "logo": "Logo-URL (HTTPS)",
     "headerLinks": "Kopfzeilen-Links",
