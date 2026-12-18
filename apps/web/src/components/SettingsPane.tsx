@@ -89,7 +89,7 @@ interface SettingsPaneProps {
   cloud?: CloudInstanceInfo | null;
   isOwner: boolean;
   user: AuthUser | null;
-  refreshWorkspaceAfterImport: () => Promise<void>;
+  refreshWorkspaceAfterChange: () => Promise<void>;
   noteImport: NoteImportController;
   defaultImportNotebookId: string | null;
   onOpenExecutionCenter: () => void;
@@ -137,7 +137,7 @@ export const SettingsPane = ({
   cloud = null,
   isOwner,
   user,
-  refreshWorkspaceAfterImport,
+  refreshWorkspaceAfterChange,
   noteImport,
   defaultImportNotebookId,
   onOpenExecutionCenter,
@@ -341,13 +341,11 @@ export const SettingsPane = ({
             {window.edgeeverDesktop?.backup || (import.meta.env.DEV && !devShowWebExport) ? (
               <DesktopScheduledBackupCard />
             ) : (
-              <DataExportCard refreshWorkspaceAfterImport={refreshWorkspaceAfterImport} />
+              <DataExportCard refreshWorkspaceAfterImport={refreshWorkspaceAfterChange} />
             )}
             <ThirdPartyImportCard controller={noteImport} defaultNotebookId={defaultImportNotebookId} />
           </SettingsGroup>
         );
-      case "sharing":
-        return <ShareManagementCard userId={user?.id ?? null} noteProse={noteProse} />;
       case "ai":
         return (
           <SettingsGroup>
@@ -373,7 +371,7 @@ export const SettingsPane = ({
             <ConnectorsCard
               demoMode={demoMode}
               defaultNotebookId={defaultImportNotebookId}
-              onImported={refreshWorkspaceAfterImport}
+              onImported={refreshWorkspaceAfterChange}
               onOpenMemo={onOpenMemo}
               onOpenNotebook={onOpenNotebook}
             />
@@ -432,15 +430,20 @@ export const SettingsPane = ({
       </header>
 
       <div className="flex min-h-0 min-w-0 flex-1 bg-workspace-canvas">
+        {activeTab === "sharing" ? (
+          <main className="min-h-0 min-w-0 flex-1 overflow-y-auto px-4 py-4 [scrollbar-gutter:stable] lg:mx-auto lg:w-full lg:max-w-[1280px] lg:px-6 lg:py-6">
+            <Suspense fallback={<SettingsLoadingFallback />}>
+              <ShareManagementCard userId={user?.id ?? null} noteProse={noteProse} onWorkspaceChanged={refreshWorkspaceAfterChange} />
+            </Suspense>
+          </main>
+        ) : (
+          <>
         {/* 桌面端布局：双栏 */}
         <div
-          className={cn(
-            "hidden lg:flex flex-1 min-h-0 min-w-0 mx-auto px-6 py-6",
-            activeTab === "sharing" ? "max-w-[1280px] gap-0" : "max-w-5xl gap-6",
-          )}
+          className="hidden lg:flex flex-1 min-h-0 min-w-0 mx-auto max-w-5xl gap-6 px-6 py-6"
         >
           {/* 左侧垂直 Tab 栏 */}
-          <aside className={cn("w-52 shrink-0 flex-col gap-1", activeTab === "sharing" ? "hidden" : "flex")}>
+          <aside className="flex w-52 shrink-0 flex-col gap-1">
             {tabItems.map((item) => {
               const Icon = item.icon;
               const isSelected = activeTab === item.key;
@@ -562,6 +565,8 @@ export const SettingsPane = ({
             </m.div>
           )}
         </div>
+          </>
+        )}
       </div>
     </div>
   );
